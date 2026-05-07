@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>School n.3 | Официальный сайт Minecraft сервера</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f7e6 0%, #d4e8cf 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1a3c2c;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 50px rgba(0, 40, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid #c0dfb0;
+        }
+
+        .content-padding {
+            padding: 2rem 2rem 1.5rem 2rem;
+        }
+
+        .hero {
+            background: #f5fef2;
+            border-bottom: 4px solid #2e7d32;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding-right: 1rem;
+        }
+        .logo-placeholder {
+            background: #e0f0db;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+        }
+        .logo-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .school-text h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1b5e20;
+            letter-spacing: -0.5px;
+        }
+        .school-text p {
+            color: #4a6e3b;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .online-block {
+            background: #eaffea;
+            padding: 0.5rem 1.8rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: 2px solid #2e7d32;
+            min-width: 140px;
+        }
+        .online-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #2b5e2b;
+        }
+        .online-count {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1;
+            color: #1f5e2a;
+        }
+        .ip-card {
+            background: #2e5c2e;
+            padding: 0.5rem 1.8rem;
+            border-radius: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .ip-label-ip {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #cfefc0;
+        }
+        .ip-address {
+            font-size: 1.3rem;
+            font-weight: 800;
+            font-family: monospace;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0 2.2rem 0;
+        }
+        .feature-item {
+            background: white;
+            flex: 1;
+            padding: 1rem 0.8rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #1c4d1c;
+            border: 2px solid #b9dfb0;
+        }
+
+        .section-header {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin: 1.8rem 0 1rem 0;
+            border-left: 6px solid #2e7d32;
+            padding-left: 1rem;
+            color: #1b4f1b;
+        }
+
+        .privileges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.4rem;
+            margin-bottom: 2rem;
+        }
+        .priv-card {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            border: 1px solid #c8e6c9;
+            transition: all 0.2s;
+            box-shadow: 0 8px 18px rgba(0, 20, 0, 0.05);
+        }
+        .priv-card:hover {
+            transform: translateY(-3px);
+            border-color: #2e7d32;
+        }
+        .priv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+        .priv-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #154f1a;
+        }
+        .priv-price {
+            background: #eaf7e6;
+            padding: 0.2rem 0.9rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1e6b2f;
+        }
+        .priv-desc {
+            font-size: 0.85rem;
+            color: #3c5e3a;
+            margin: 0.7rem 0;
+            min-height: 50px;
+        }
+        .buy-button {
+            background: #2e7d32;
+            border: none;
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 2rem;
+            font-weight: 800;
+            font-family: inherit;
+            color: white;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.9rem;
+        }
+        .buy-button:hover {
+            background: #1b5e20;
+            transform: scale(0.98);
+        }
+
+        .shop-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1rem 0 2rem;
+        }
+        .shop-card {
+            background: #fefef7;
+            flex: 1;
+            border-radius: 1.5rem;
+            padding: 1.4rem;
+            border: 1px solid #b7d7a8;
+        }
+        .shop-card h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1b5e20;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .res-list, .case-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .res-row, .case-row {
+            background: #f1f9ef;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid #cbe5c4;
+        }
+        .res-name, .case-name {
+            font-weight: 700;
+        }
+        .res-price, .case-price {
+            background: #e0f0db;
+            padding: 0.2rem 0.8rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            color: #1f5e2a;
+        }
+        .small-green-btn {
+            background: #2e7d32;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 1.5rem;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .small-green-btn:hover {
+            background: #166b1a;
+        }
+
+        .auth-panel {
+            background: #eaf4e5;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1.5rem;
+            margin: 1rem 0 0rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border: 1px solid #bddbb2;
+        }
+        .auth-status-text {
+            font-weight: 600;
+            color: #1d5e2a;
+        }
+        .login-input {
+            background: white;
+            border: 2px solid #86bf7c;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-family: inherit;
+            outline: none;
+        }
+        .auth-btn-green {
+            background: #2e7d32;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .logout-btn {
+            background: #7b5e3b;
+        }
+
+        /* Модальное окно оплаты с полем для сообщения */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+            border-top: 6px solid #2e7d32;
+            animation: fadeInUp 0.2s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .modal-content h3 {
+            font-size: 1.8rem;
+            color: #1b5e20;
+            margin-bottom: 1rem;
+        }
+        .card-details {
+            background: #eaf4e5;
+            padding: 1rem;
+            border-radius: 1.2rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #1a472a;
+        }
+        .amount {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+        }
+        .message-field {
+            margin: 1rem 0;
+            text-align: left;
+        }
+        .message-field label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+            color: #1b4f1b;
+        }
+        .message-field input {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 1rem;
+            border: 2px solid #b9dfb0;
+            font-family: inherit;
+            outline: none;
+            transition: 0.1s;
+        }
+        .message-field input:focus {
+            border-color: #2e7d32;
+        }
+        .info-text {
+            font-size: 0.8rem;
+            color: #5f7e5a;
+            margin-top: 0.8rem;
+            background: #f9faf5;
+            padding: 0.5rem;
+            border-radius: 1rem;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+        .confirm-pay {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .cancel-pay {
+            background: #9e9e9e;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f4620;
+            backdrop-filter: blur(8px);
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            color: #f0ffe6;
+            font-weight: 500;
+            border-left: 6px solid #8bc34a;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .toast-message.show {
+            opacity: 1;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #558b3a;
+            border-top: 1px solid #cae3c2;
+            padding-top: 1.5rem;
+        }
+
+        @media (max-width: 780px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .content-padding {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero content-padding" style="padding-bottom: 1rem; padding-top: 1.5rem;">
+        <div class="logo-area">
+            <div class="logo-placeholder">
+                <img id="serverLogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233c8c40'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-weight='bold'%3E3%3C/text%3E%3C/svg%3E" alt="School Logo" style="width:60px; height:60px; border-radius: 12px;">
+            </div>
+            <div class="school-text">
+                <h1>SCHOOL n.3</h1>
+                <p>ШКОЛЬНЫЙ MINECRAFT СЕРВЕР</p>
+            </div>
+        </div>
+        <div class="online-block">
+            <div class="online-label">ОНЛАЙН</div>
+            <div class="online-count" id="onlineCounter">42</div>
+        </div>
+        <div class="ip-card" id="copyIpBlock">
+            <div class="ip-label-ip">IP АДРЕС</div>
+            <div class="ip-address">play.school3.ru</div>
+        </div>
+    </div>
+
+    <div class="content-padding">
+        <div class="features">
+            <div class="feature-item">🚫 БЕЗ ГРИФА<br>Защита территории и честная игра</div>
+            <div class="feature-item">⚡ АКТИВНАЯ АДМИНИСТРАЦИЯ<br>Мы следим за порядком на сервере</div>
+            <div class="feature-item">🎁 ЕЖЕДНЕВНЫЕ ИВЕНТЫ<br>Участвуй и получай крутые награды</div>
+            <div class="feature-item">🤝 ДРУЖНОЕ СООБЩЕСТВО<br>Приятная атмосфера и новые друзья</div>
+        </div>
+
+        <div class="auth-panel" id="authSection">
+            <div class="auth-status-text" id="authText">🔐 Войдите, чтобы покупать привилегии и товары</div>
+            <div id="authInputs">
+                <input type="text" id="nicknameInput" class="login-input" placeholder="Ваш игровой ник" autocomplete="off">
+                <button id="loginButton" class="auth-btn-green">Войти</button>
+            </div>
+            <div id="authorizedView" style="display: none;">
+                <span style="background: white; padding: 0.2rem 1rem; border-radius: 2rem; font-weight: bold;" id="nickSpan"></span>
+                <button id="logoutButton" class="auth-btn-green logout-btn" style="margin-left: 10px;">Выйти</button>
+            </div>
+        </div>
+
+        <div class="section-header">🎓 ПРИВИЛЕГИИ</div>
+        <div class="privileges-grid" id="privilegesGrid"></div>
+
+        <div class="shop-wrapper">
+            <div class="shop-card">
+                <h3>⛏️ РЕСУРСЫ</h3>
+                <div class="res-list">
+                    <div class="res-row"><span class="res-name">💎 Алмазы 16x</span><span class="res-price">50 ₽</span><button class="small-green-btn buy-resource" data-res="Алмазы 16x" data-price="50">Купить</button></div>
+                    <div class="res-row"><span class="res-name">💎 Алмазы 32x</span><span class="res-price">100 ₽</span><button class="small-green-btn buy-resource" data-res="Алмазы 32x" data-price="100">Купить</button></div>
+                    <div class="res-row"><span class="res-name">💎 Алмазы 64x</span><span class="res-price">150 ₽</span><button class="small-green-btn buy-resource" data-res="Алмазы 64x" data-price="150">Купить</button></div>
+                </div>
+            </div>
+            <div class="shop-card">
+                <h3>🎁 КЕЙСЫ</h3>
+                <div class="case-list">
+                    <div class="case-row"><span class="case-name">📦 Кейс с привилегиями</span><span class="case-price">70 ₽</span><button class="small-green-btn buy-case" data-case="Кейс с привилегиями" data-price="70">Купить</button></div>
+                    <div class="case-row"><span class="case-name">📦 Кейс с ресурсами</span><span class="case-price">50 ₽</span><button class="small-green-btn buy-case" data-case="Кейс с ресурсами" data-price="50">Купить</button></div>
+                </div>
+            </div>
+        </div>
+        <footer>School n.3 — ваш мир в стиле Minecraft. Администрация всегда онлайн | play.school3.ru</footer>
+    </div>
+</div>
+
+<!-- Модальное окно оплаты с полем для сообщения перевода -->
+<div id="paymentModal" class="payment-modal">
+    <div class="modal-content">
+        <h3>💳 Оплата</h3>
+        <p>Переведите сумму на карту:</p>
+        <div class="card-details">
+            💳 <strong>2200 7012 1029 6569</strong>
+        </div>
+        <div class="amount" id="modalAmount">0 ₽</div>
+        <div class="message-field">
+            <label>📝 В сообщении перевода укажите:</label>
+            <input type="text" id="transferMessage" placeholder="Например: Покупка привилегии Мелкий | Мой ник" autocomplete="off">
+            <div class="info-text">⚠️ Обязательно укажите в сообщении перевода, что именно вы покупаете (привилегию / ресурсы / кейс) и ваш игровой ник. Без этого заказ не будет обработан.</div>
+        </div>
+        <div class="modal-buttons">
+            <button id="confirmPaymentBtn" class="confirm-pay">✅ Я перевёл(а) с указанием товара</button>
+            <button id="cancelPaymentBtn" class="cancel-pay">❌ Отмена</button>
+        </div>
+    </div>
+</div>
+
+<div id="globalToast" class="toast-message">✨</div>
+
+<script>
+    // ---------- ДАННЫЕ ПРИВИЛЕГИЙ (без Горшок и Учитель началки) ----------
+    const privilegesCatalog = [
+        { name: "Мелкий", price: "20 ₽", desc: "Префикс [Мелкий] · Увеличенное здоровье", cmd: "/kit small", priceNum: 20 },
+        { name: "Школьник", price: "30 ₽", desc: "Префикс [Школьник] · Доступ к /kit student", cmd: "/kit student", priceNum: 30 },
+        { name: "Двоечник", price: "35 ₽", desc: "Префикс [Двоечник] · Доступ к /kit troll", cmd: "/kit troll", priceNum: 35 },
+        { name: "Хорошист", price: "40 ₽", desc: "Префикс [Хорошист] · Повышенный опыт", cmd: "/exp boost", priceNum: 40 },
+        { name: "Отличник", price: "50 ₽", desc: "Префикс [Отличник] · Доступ к /feed", cmd: "/feed", priceNum: 50 },
+        { name: "Задира", price: "60 ₽", desc: "Префикс [Задира] · Доступ к PvP арене", cmd: "/pvp arena", priceNum: 60 },
+        { name: "Спортсмен", price: "70 ₽", desc: "Префикс [Спортсмен] · Постоянная скорость I", cmd: "/speed effect", priceNum: 70 },
+        { name: "Модник", price: "80 ₽", desc: "Префикс [Модник] · Доступ к /cosmetics", cmd: "/cosmetics", priceNum: 80 },
+        { name: "Президент", price: "85 ₽", desc: "Префикс [Президент] · Доступ к /fly", cmd: "/fly", priceNum: 85 },
+        { name: "Учитель", price: "100 ₽", desc: "Префикс [Учитель] · Доступ к /kick", cmd: "/kick", priceNum: 100 },
+        { name: "Завуч", price: "150 ₽", desc: "Префикс [Завуч] · Доступ к /tempban", cmd: "/tempban", priceNum: 150 },
+        { name: "Подстилка Директора", price: "200 ₽", desc: "Префикс [Подстилка] · Приоритет в очереди", cmd: "/priority", priceNum: 200 },
+        { name: "Директор", price: "300 ₽", desc: "Префикс [Директор] · Доступ к /vanish", cmd: "/vanish", priceNum: 300 }
+    ];
+
+    let currentPlayer = null;
+
+    // Функция показа модалки с требованием указать сообщение
+    function showPaymentModal(itemName, amount, itemTypeForMessage, onConfirm) {
+        const modal = document.getElementById("paymentModal");
+        const amountSpan = document.getElementById("modalAmount");
+        const messageInput = document.getElementById("transferMessage");
+        amountSpan.innerText = `${amount} ₽`;
+        messageInput.value = ""; // очищаем поле
+        modal.style.display = "flex";
+
+        // Сохраняем обработчики
+        const confirmBtn = document.getElementById("confirmPaymentBtn");
+        const cancelBtn = document.getElementById("cancelPaymentBtn");
+
+        const newConfirmHandler = () => {
+            let userMessage = messageInput.value.trim();
+            if (userMessage === "") {
+                showToast("⚠️ Пожалуйста, укажите в поле, что именно вы покупаете (привилегию/ресурсы/кейс) и ваш ник!");
+                return;
+            }
+            modal.style.display = "none";
+            // Передаём в onConfirm true и сообщение
+            onConfirm(true, userMessage);
+            cleanup();
+        };
+        
+        const newCancelHandler = () => {
+            modal.style.display = "none";
+            onConfirm(false, "");
+            cleanup();
+        };
+        
+        function cleanup() {
+            confirmBtn.removeEventListener("click", newConfirmHandler);
+            cancelBtn.removeEventListener("click", newCancelHandler);
+        }
+        
+        confirmBtn.addEventListener("click", newConfirmHandler);
+        cancelBtn.addEventListener("click", newCancelHandler);
+    }
+
+    // Покупка с обязательным указанием товара в сообщении перевода
+    function purchaseWithPayment(itemName, priceNum, extraInfo, itemTypeDetailed) {
+        if (!currentPlayer) {
+            showToast("⚠️ Сначала войдите, указав свой игровой ник с сервера!");
+            return;
+        }
+        // Показываем модальное окно, где пользователь обязан написать в сообщении перевода, что он покупает
+        showPaymentModal(itemName, priceNum, itemTypeDetailed, (paid, transferMsg) => {
+            if (paid) {
+                // Здесь paid = true, и мы получили сообщение, которое пользователь впишет в перевод
+                // Формируем лог для администратора: ник игрока, товар, сумма, сообщение перевода
+                const fullLog = `
+╔════════════════════════════════════╗
+║  🎁 НОВЫЙ ДОНАТ НА СЕРВЕРЕ SCHOOL n.3  ║
+╠════════════════════════════════════╣
+║ 👤 Игрок: ${currentPlayer}
+║ 📦 Товар: ${itemName}
+║ 💰 Сумма: ${priceNum} ₽
+║ 💬 Сообщение в переводе: "${transferMsg}"
+║ ✨ Дополнительно: ${extraInfo}
+╚════════════════════════════════════╝
+                `;
+                console.log(fullLog);
+                // Также дублируем в тост краткую информацию
+                showToast(`✅ Заказ оформлен! Спасибо, ${currentPlayer}. Администрация проверит перевод (${priceNum}₽) и выдаст товар в ближайшее время.`);
+                // Здесь можно отправить данные на сервер через fetch, но по ТЗ оставляем как есть
+            } else {
+                showToast(`❌ Покупка ${itemName} отменена.`);
+            }
+        });
+    }
+
+    // --- отрисовка привилегий ---
+    function renderPrivileges() {
+        const grid = document.getElementById("privilegesGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        privilegesCatalog.forEach(priv => {
+            const card = document.createElement("div");
+            card.className = "priv-card";
+            card.innerHTML = `
+                <div class="priv-header">
+                    <span class="priv-name">${escapeHtml(priv.name)}</span>
+                    <span class="priv-price">${escapeHtml(priv.price)}</span>
+                </div>
+                <div class="priv-desc">${escapeHtml(priv.desc)}</div>
+                <button class="buy-button" data-name="${escapeHtml(priv.name)}" data-price="${priv.priceNum}" data-cmd="${escapeHtml(priv.cmd)}">КУПИТЬ</button>
+            `;
+            grid.appendChild(card);
+        });
+        document.querySelectorAll(".buy-button").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const privName = btn.getAttribute("data-name");
+                const priceVal = parseInt(btn.getAttribute("data-price"));
+                const command = btn.getAttribute("data-cmd");
+                purchaseWithPayment(`привилегию «${privName}»`, priceVal, `Команда: ${command}`, `Привилегия ${privName}`);
+            });
+        });
+    }
+
+    // Привязка ресурсов и кейсов
+    function bindShop() {
+        document.querySelectorAll(".buy-resource").forEach(btn => {
+            btn.removeEventListener("click", resHandler);
+            btn.addEventListener("click", resHandler);
+        });
+        document.querySelectorAll(".buy-case").forEach(btn => {
+            btn.removeEventListener("click", caseHandler);
+            btn.addEventListener("click", caseHandler);
+        });
+    }
+
+    function resHandler(e) {
+        const btn = e.currentTarget;
+        const resName = btn.getAttribute("data-res");
+        const price = parseInt(btn.getAttribute("data-price"));
+        purchaseWithPayment(resName, price, "Ресурсы будут добавлены в инвентарь", `Ресурсы: ${resName}`);
+    }
+    
+    function caseHandler(e) {
+        const btn = e.currentTarget;
+        const caseName = btn.getAttribute("data-case");
+        const price = parseInt(btn.getAttribute("data-price"));
+        purchaseWithPayment(caseName, price, "Кейс будет открыт, награда придёт на сервер", `Кейс: ${caseName}`);
+    }
+
+    // --- Авторизация ---
+    function saveNick(nick) {
+        localStorage.setItem("school3_nickname", nick);
+        currentPlayer = nick;
+        updateAuthUI();
+    }
+
+    function logoutPlayer() {
+        localStorage.removeItem("school3_nickname");
+        currentPlayer = null;
+        updateAuthUI();
+        showToast("👋 Вы вышли из аккаунта.");
+    }
+
+    function updateAuthUI() {
+        const authTextDiv = document.getElementById("authText");
+        const authInputsDiv = document.getElementById("authInputs");
+        const authViewDiv = document.getElementById("authorizedView");
+        const nickSpan = document.getElementById("nickSpan");
+        if (currentPlayer) {
+            authTextDiv.innerText = `✅ Игрок: ${currentPlayer} | Добро пожаловать!`;
+            authInputsDiv.style.display = "none";
+            authViewDiv.style.display = "inline-flex";
+            if(nickSpan) nickSpan.innerText = currentPlayer;
+        } else {
+            authTextDiv.innerText = "🔐 Войдите в аккаунт, чтобы покупать привилегии и товары";
+            authInputsDiv.style.display = "flex";
+            authInputsDiv.style.gap = "8px";
+            authViewDiv.style.display = "none";
+        }
+    }
+
+    function attemptLogin() {
+        const input = document.getElementById("nicknameInput");
+        let nick = input.value.trim();
+        if (nick.length < 3 || nick.length > 16 || !/^[a-zA-Z0-9_]+$/.test(nick)) {
+            showToast("❌ Ник должен содержать 3-16 символов (буквы, цифры, _)");
+            return;
+        }
+        saveNick(nick);
+        showToast(`✅ Добро пожаловать, ${nick}! Теперь вы можете совершать покупки.`);
+        input.value = "";
+    }
+
+    // --- Вспомогательные ---
+    let toastTimer = null;
+    function showToast(text) {
+        const toast = document.getElementById("globalToast");
+        if (!toast) return;
+        toast.innerText = text;
+        toast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 4000);
+    }
+
+    function escapeHtml(str) {
+        if(!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // онлайн счётчик
+    let currentOnlineVal = 42;
+    const onlineSpan = document.getElementById("onlineCounter");
+    function randomizeOnline() {
+        if (!onlineSpan) return;
+        let delta = Math.floor(Math.random() * 9) - 4;
+        let newVal = currentOnlineVal + delta;
+        if (newVal < 18) newVal = 18;
+        if (newVal > 88) newVal = 88;
+        currentOnlineVal = newVal;
+        onlineSpan.innerText = currentOnlineVal;
+    }
+    setInterval(randomizeOnline, 35000);
+
+    // копирование IP
+    const ipCard = document.getElementById("copyIpBlock");
+    if (ipCard) {
+        ipCard.addEventListener("click", () => {
+            navigator.clipboard.writeText("play.school3.ru");
+            showToast("📋 IP скопирован: play.school3.ru");
+        });
+    }
+
+    // Закрытие модалки по клику на фон
+    window.addEventListener("click", (e) => {
+        const modal = document.getElementById("paymentModal");
+        if (e.target === modal) {
+            modal.style.display = "none";
+            showToast("❌ Покупка отменена.");
+        }
+    });
+
+    // Инициализация
+    function init() {
+        renderPrivileges();
+        bindShop();
+
+        const savedNick = localStorage.getItem("school3_nickname");
+        if (savedNick && /^[a-zA-Z0-9_]{3,16}$/.test(savedNick)) {
+            currentPlayer = savedNick;
+        } else {
+            currentPlayer = null;
+        }
+        updateAuthUI();
+
+        document.getElementById("loginButton")?.addEventListener("click", attemptLogin);
+        document.getElementById("logoutButton")?.addEventListener("click", logoutPlayer);
+        const nickInputField = document.getElementById("nicknameInput");
+        if (nickInputField) {
+            nickInputField.addEventListener("keypress", (e) => { if (e.key === "Enter") attemptLogin(); });
+        }
+    }
+    init();
+</script>
+</body>
+</html>
